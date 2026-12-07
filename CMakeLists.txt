@@ -269,6 +269,10 @@ if (BUILD_FYMD4C_EXECUTABLE)
         target_link_libraries(fenced-api-test PRIVATE libfymd4c::libfymd4c)
         add_test(NAME fenced-api COMMAND fenced-api-test)
 
+        add_executable(diff-width-api-test test/diff-width-api-test.c)
+        target_link_libraries(diff-width-api-test PRIVATE libfymd4c::libfymd4c)
+        add_test(NAME diff-width-api COMMAND diff-width-api-test)
+
         add_executable(block-renderer-api-test test/block-renderer-api-test.c)
         target_link_libraries(block-renderer-api-test PRIVATE libfymd4c::libfymd4c)
         add_test(NAME block-renderer-api COMMAND block-renderer-api-test)
