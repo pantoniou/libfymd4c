@@ -2740,7 +2740,8 @@ diff_highlight_segment(MD_ANSI* r, DIFF_LINE* lines, MD_SIZE from, MD_SIZE to,
         else
             cfg.styling_name = r->style->code_theme;
     }
-    cfg.width = avail;   /* fyts clips each line to the content width */
+    /* fyts clips each line to the payload: the marker column is not in it. */
+    cfg.width = avail > 1 ? avail - 1 : avail;
 
     /* The retained context is reused when the renderer has one (it is
      * reconfigured per segment anyway); otherwise a throwaway context gives the
