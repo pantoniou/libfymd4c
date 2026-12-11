@@ -2633,7 +2633,7 @@ diff_header_path(const char* p, MD_SIZE len, char* out, size_t out_size)
         i += 2;
     if(end <= i || (end - i) >= (MD_SIZE) out_size)
         return 0;
-    if(end - i == 7 && memcmp(p + i, "dev/null", 7) == 0)
+    if(end - i == 9 && memcmp(p + i, "/dev/null", 9) == 0)
         return 0;
     memcpy(out, p + i, end - i);
     out[end - i] = '\0';
