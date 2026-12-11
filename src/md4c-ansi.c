@@ -2982,9 +2982,11 @@ emit_diff_code(MD_ANSI* r)
             if(lines[i].kind == DIFF_FILE && llen >= 4 &&
                (memcmp(lp, "+++", 3) == 0 ||
                 (memcmp(lp, "---", 3) == 0 && !have_path))) {
+                /* "+++ /dev/null" (a deleted file) names nothing: keep the
+                 * path of "--- a/x" so the removed rows still highlight. */
                 if(diff_header_path(lp, llen, path, sizeof(path)))
                     have_path = (lp[0] == '+');
-                else
+                else if(lp[0] != '+')
                     path[0] = '\0';
             }
         }
