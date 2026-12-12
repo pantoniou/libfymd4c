@@ -19,6 +19,7 @@
 static const char theme[] =
     "params:\n"
     "  gutter.cols: 3\n"
+    "  image.align: center\n"
     "glyphs:\n"
     "  md:\n"
     "    bullet: {utf: \"\u2022\", ascii: \"+\"}\n"
@@ -325,7 +326,10 @@ main(void)
     expect(__LINE__, out, "Plan", "38;2;10;10;10");
     fymd_free(out);
 
+    CHECK(fymd_renderer_get_image_align(r) == FYMD_IMG_LEFT);
     CHECK(fymd_renderer_set_palette(r, palette) == 0);
+    /* the palette says where an image stands, as the theme does */
+    CHECK(fymd_renderer_get_image_align(r) == FYMD_IMG_CENTER);
     out = render(r);
     expect(__LINE__, out, "38;2;10;10;10mPlan", NULL);
     /* a level takes its own role and keeps what it inherits */

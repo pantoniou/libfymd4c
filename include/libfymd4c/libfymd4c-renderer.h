@@ -302,7 +302,8 @@ int fymd_renderer_get_reverse_pair(struct fymd_renderer *r,
 int fymd_renderer_get_style_pair(struct fymd_renderer *r,
         enum fymd_style_element element,
         const char **on, const char **off) FYMD_EXPORT;
-/* The image.align of the theme of @r; FYMD_IMG_LEFT when @r is NULL. */
+/* The image.align of the theme of @r, or of its palette when that has the
+ * image.align parameter; FYMD_IMG_LEFT when @r is NULL. */
 enum fymd_image_align fymd_renderer_get_image_align(struct fymd_renderer *r)
         FYMD_EXPORT;
 int fymd_renderer_get_indicator(struct fymd_renderer *r,

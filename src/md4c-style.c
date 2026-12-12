@@ -182,6 +182,19 @@ resolve_background(const char* mode)
 
 /* Populate an allocated style from a parsed config root. The root is only read
  * (all strings are copied into reg), never retained. */
+/* The image alignment that @text names, or @other for any other text. */
+static int
+image_align_parse(const char* text, int other)
+{
+    if(strcmp(text, "left") == 0)
+        return FYMD_IMG_LEFT;
+    if(strcmp(text, "center") == 0)
+        return FYMD_IMG_CENTER;
+    if(strcmp(text, "right") == 0)
+        return FYMD_IMG_RIGHT;
+    return other;
+}
+
 static void
 build_style(MD_ANSI_STYLE* s, STRREG* reg, fy_generic root, const MD_ANSI_STYLE_OPTS* opts)
 {
@@ -260,9 +273,7 @@ build_style(MD_ANSI_STYLE* s, STRREG* reg, fy_generic root, const MD_ANSI_STYLE_
     s->doc_margin       = 2;
     s->table_border_none = strcmp(fy_get(table, "border", "grid"), "none") == 0;
     align = fy_get(fy_get(root, "image", fy_invalid), "align", "left");
-    s->image_align = strcmp(align, "center") == 0 ? FYMD_IMG_CENTER :
-                     strcmp(align, "right") == 0 ? FYMD_IMG_RIGHT :
-                     FYMD_IMG_LEFT;
+    s->image_align = image_align_parse(align, FYMD_IMG_LEFT);
 
     s->code_enabled = fy_get(code, "enabled", (_Bool) true);
     s->code_theme   = load_str(reg, code, "theme", "default");
@@ -568,6 +579,7 @@ typedef struct {
     const char* saved_frames[PALETTE_FRAME_MAX];
     size_t saved_frame_count;
     int saved_doc_margin;
+    int saved_image_align;
     const char* saved_code_header;
     const char* saved_code_footer;
     const char* saved_code_bubble_on;
@@ -606,6 +618,7 @@ palette_overlay_remove(MD_ANSI_STYLE* s)
            sizeof(ov->saved_frames));
     s->indicator_pending_frame_count = ov->saved_frame_count;
     s->doc_margin = ov->saved_doc_margin;
+    s->image_align = ov->saved_image_align;
     s->code_header = ov->saved_code_header;
     s->code_footer = ov->saved_code_footer;
     s->code_bubble_on = ov->saved_code_bubble_on;
@@ -666,6 +679,7 @@ md_ansi_style_set_palette_glyphs(MD_ANSI_STYLE* s, struct fypal_ctx* palette,
     const char* sep;
     char bg[128], sgr[128], off[128];
     struct fypal_style bubble_style;
+    const char* ialign;
     double cols;
     size_t i;
 
@@ -704,6 +718,10 @@ md_ansi_style_set_palette_glyphs(MD_ANSI_STYLE* s, struct fypal_ctx* palette,
     if(fypal_ctx_param(palette, "gutter.cols", &cols) == 0 &&
        cols >= 0 && cols <= PALETTE_MARGIN_MAX)
         s->doc_margin = (int) cols;
+    ov->saved_image_align = s->image_align;
+    ialign = fypal_ctx_param_string(palette, "image.align");
+    if(ialign != NULL)
+        s->image_align = image_align_parse(ialign, s->image_align);
     ov->saved_code_header = s->code_header;
     ov->saved_code_footer = s->code_footer;
     ov->saved_code_bubble_on = s->code_bubble_on;
