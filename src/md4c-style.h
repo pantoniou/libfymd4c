@@ -87,6 +87,7 @@ typedef struct MD_ANSI_STYLE {
     const char* card_bar;        /* quote bar of a card; NULL uses blockquote_bar */
     int         doc_margin;      /* columns before the text and after it */
     int         table_border_none; /* true: no separator or vertical grid glyphs */
+    int         image_align;     /* enum fymd_image_align: where a program draws an image */
 
     MD_STYLE_BG  background;      /* resolved document background (never AUTO) */
 

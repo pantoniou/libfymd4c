@@ -95,6 +95,11 @@ glyphs:
 # auto consults $COLORFGBG (else assumes dark).
 background: auto
 
+# Where a program that draws images puts one in the line that is left of it:
+# left | center | right. The renderer itself draws the alt text only.
+image:
+  align: left
+
 # Table border policy: grid | none.
 table:
   border: grid

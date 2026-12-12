@@ -107,6 +107,16 @@ enum fymd_table_border {
     FYMD_TB_NONE        /* force borderless (no separators/vertical glyphs) */
 };
 
+/*
+ * Where a program that draws images, which the renderer itself cannot, puts
+ * one in the line that is left of it. The theme's image.align sets it.
+ */
+enum fymd_image_align {
+    FYMD_IMG_LEFT = 0,
+    FYMD_IMG_CENTER,
+    FYMD_IMG_RIGHT
+};
+
 /* Resolved style pairs applications may reuse for surrounding UI chrome. */
 enum fymd_style_element {
     FYMD_STYLE_HEADING = 0,
@@ -292,6 +302,9 @@ int fymd_renderer_get_reverse_pair(struct fymd_renderer *r,
 int fymd_renderer_get_style_pair(struct fymd_renderer *r,
         enum fymd_style_element element,
         const char **on, const char **off) FYMD_EXPORT;
+/* The image.align of the theme of @r; FYMD_IMG_LEFT when @r is NULL. */
+enum fymd_image_align fymd_renderer_get_image_align(struct fymd_renderer *r)
+        FYMD_EXPORT;
 int fymd_renderer_get_indicator(struct fymd_renderer *r,
         enum fymd_indicator_state state, size_t frame,
         const char **glyph, const char **on, const char **off,

@@ -188,6 +188,7 @@ build_style(MD_ANSI_STYLE* s, STRREG* reg, fy_generic root, const MD_ANSI_STYLE_
     fy_generic elements, glyphs, code, decoration, table, styles, diff;
     fy_generic indicators;
     const char* bg;
+    const char* align;
     int light;
 
     elements = fy_get(root, "elements", fy_invalid);
@@ -258,6 +259,10 @@ build_style(MD_ANSI_STYLE* s, STRREG* reg, fy_generic root, const MD_ANSI_STYLE_
     s->card_bar         = NULL;
     s->doc_margin       = 2;
     s->table_border_none = strcmp(fy_get(table, "border", "grid"), "none") == 0;
+    align = fy_get(fy_get(root, "image", fy_invalid), "align", "left");
+    s->image_align = strcmp(align, "center") == 0 ? FYMD_IMG_CENTER :
+                     strcmp(align, "right") == 0 ? FYMD_IMG_RIGHT :
+                     FYMD_IMG_LEFT;
 
     s->code_enabled = fy_get(code, "enabled", (_Bool) true);
     s->code_theme   = load_str(reg, code, "theme", "default");

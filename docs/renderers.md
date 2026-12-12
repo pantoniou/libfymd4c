@@ -665,6 +665,8 @@ glyphs:
 background: auto     # dark | light | auto (auto consults $COLORFGBG, else dark)
 table:
   border: grid       # grid | none
+image:
+  align: left        # left | center | right: read with fymd_renderer_get_image_align()
 code:                # fenced-code highlighting (libfyts)
   enabled: true
   theme: default     # embedded "default", or a path to a libfyts styling YAML

@@ -527,6 +527,14 @@ fymd_renderer_get_style_pair(struct fymd_renderer *r,
     return 0;
 }
 
+enum fymd_image_align
+fymd_renderer_get_image_align(struct fymd_renderer *r)
+{
+    if(r == NULL || r->style == NULL)
+        return FYMD_IMG_LEFT;
+    return (enum fymd_image_align) r->style->image_align;
+}
+
 int
 fymd_renderer_get_indicator(struct fymd_renderer *r,
                             enum fymd_indicator_state state,
