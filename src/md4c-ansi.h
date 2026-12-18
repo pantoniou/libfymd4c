@@ -79,8 +79,8 @@ extern "C"
 #define MD_ANSI_FLAG_TABLE_CENTER 0x8000
 #define MD_ANSI_FLAG_TABLE_RIGHT 0x10000
 /* Mark the rows of a fenced block with zero-width OSC 7733 marks: "fence" at
- * the start of its header row, "/fence" at the start of the row after its
- * footer (see FYMD_RF_ROW_MARKS). */
+ * the start of its first row, "/fence" at the start of the row after its
+ * last (see FYMD_RF_ROW_MARKS). */
 #define MD_ANSI_FLAG_ROW_MARKS 0x20000
 
 /* Presentation flags for md_ansi_fenced_styled(). */

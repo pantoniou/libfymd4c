@@ -9,9 +9,9 @@
 
 #include <libfymd4c.h>
 
-#define FENCE  "\033]7733;fence;python\007"
-#define FENCE_C "\033]7733;fence;c\007"
-#define ENDF   "\033]7733;/fence\007"
+#define FENCE  "\033]7733;fence;python;h\007"
+#define FENCE_C "\033]7733;fence;c;h\007"
+#define ENDF   "\033]7733;/fence;f\007"
 
 static char *
 render(const char *md, unsigned int flags, size_t *len)

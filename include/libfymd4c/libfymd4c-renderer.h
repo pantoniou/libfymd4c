@@ -95,10 +95,12 @@ enum fymd_cfg_flags {
  * Row marks. With FYMD_RF_ROW_MARKS a fenced block carries two zero-width
  * marks, each an OSC sequence of the form ESC ] 7733 ; KIND [; ARG] BEL:
  *
- *   fence;LANG    first on the header row of the block; LANG is the language
- *                 of the info string, or empty
- *   /fence        first on the row after its footer, where the block ends.
- *                 It belongs to the row before it, the last of the block.
+ *   fence;LANG;H  first on the first row of the block; LANG is the language
+ *                 of the info string, or empty; H is "h" when that row is a
+ *                 header, "-" when the block has none
+ *   /fence;F      first on the row after the block, where it ends. It belongs
+ *                 to the row before it, the last of the block; F is "f" when
+ *                 that row is a footer, "-" when the block has none
  *
  * A mark whose KIND starts with '/' ends what a mark of that KIND began; it is
  * written at the start of a row and belongs to the row before. The marks stay
