@@ -445,6 +445,7 @@ fymd_renderer_create(const struct fymd_renderer_cfg *cfg)
     if(cfg->flags & FYMD_RF_HEAL)      rf |= MD_ANSI_FLAG_HEAL;
     if(cfg->flags & FYMD_RF_REVERSE)   rf |= MD_ANSI_FLAG_REVERSE;
     if(cfg->flags & FYMD_RF_UI)        rf |= MD_ANSI_FLAG_UI;
+    if(cfg->flags & FYMD_RF_ROW_MARKS) rf |= MD_ANSI_FLAG_ROW_MARKS;
     if(cfg->sgr_input == FYMD_SGR_KEEP) rf |= MD_ANSI_FLAG_SGR_KEEP;
     else if(cfg->sgr_input == FYMD_SGR_SAFE) rf |= MD_ANSI_FLAG_SGR_SAFE;
     r->renderer_flags = rf;

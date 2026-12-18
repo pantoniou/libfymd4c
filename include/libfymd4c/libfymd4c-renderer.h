@@ -84,8 +84,30 @@ enum fymd_cfg_flags {
     FYMD_RF_UI           = FYMD_BIT(11), /* UI Markdown: act on the fy-* tags */
     FYMD_RF_TABLE_CENTER = FYMD_BIT(12), /* with TABLE_FIT, a table narrower
                                            than the width stands in the middle */
-    FYMD_RF_TABLE_RIGHT  = FYMD_BIT(13)  /* ... or at the right; RIGHT wins */
+    FYMD_RF_TABLE_RIGHT  = FYMD_BIT(13), /* ... or at the right; RIGHT wins */
+    FYMD_RF_ROW_MARKS    = FYMD_BIT(14)  /* mark the rows of a fenced block, for
+                                           a program that keeps the rendered
+                                           rows and needs to find the block
+                                           again (see below) */
 };
+
+/*
+ * Row marks. With FYMD_RF_ROW_MARKS a fenced block carries two zero-width
+ * marks, each an OSC sequence of the form ESC ] 7733 ; KIND [; ARG] BEL:
+ *
+ *   fence;LANG    first on the header row of the block; LANG is the language
+ *                 of the info string, or empty
+ *   /fence        first on the row after its footer, where the block ends.
+ *                 It belongs to the row before it, the last of the block.
+ *
+ * A mark whose KIND starts with '/' ends what a mark of that KIND began; it is
+ * written at the start of a row and belongs to the row before. The marks stay
+ * in the text: a program that does not know them strips the sequences.
+ * Whenever a block is drawn by a block renderer, or the footer of a stream's
+ * open fence is deferred, the end mark is not written.
+ */
+#define FYMD_ROW_MARK_OSC "7733"
+
 
 /* Sensible default flags: heal the in-progress tail. */
 #define FYMD_RF_DEFAULT (FYMD_RF_HEAL)

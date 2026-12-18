@@ -2124,6 +2124,32 @@ render_bubble_blank(MD_ANSI* r)
         render_separator(r);
 }
 
+/* Write a row mark of the form ESC ] 7733 ; KIND [; ARG] BEL, which takes no
+ * column and leaves the state of the row as it is. It goes to the sink only
+ * when the output is not redirected into a capture. */
+static void
+emit_row_mark(MD_ANSI* r, const char* kind, const MD_CHAR* arg, MD_SIZE arg_size)
+{
+    char buf[128];
+    MD_SIZE n, i;
+    int line_dirty = r->line_dirty;
+
+    if(!(r->flags & MD_ANSI_FLAG_ROW_MARKS) || r->process_output != r->real_output ||
+       r->table != NULL)
+        return;
+    n = (MD_SIZE) snprintf(buf, sizeof(buf), "\033]7733;%s", kind);
+    if(arg != NULL && arg_size > 0) {
+        buf[n++] = ';';
+        for(i = 0; i < arg_size && n < sizeof(buf) - 2; i++) {
+            unsigned char c = (unsigned char) arg[i];
+            buf[n++] = (c < 0x20 || c == 0x7f || c == ';') ? '_' : (char) c;
+        }
+    }
+    buf[n++] = '\007';
+    out_sink(r, buf, n);
+    r->line_dirty = line_dirty;
+}
+
 /* Emit a themed header/footer line delimiting a fenced code block. */
 static void
 render_code_rule(MD_ANSI* r, const char* lang, MD_SIZE lang_size)
@@ -4502,6 +4528,7 @@ enter_block_callback(MD_BLOCKTYPE type, void* detail, void* userdata)
             /* Header rule (with the language label, when present). In reverse
              * mode the header is deferred to leave, where it is drawn on fyts's
              * frame background together with the code. */
+            emit_row_mark(r, "fence", r->code_lang, r->code_lang_size);
             /* A block renderer draws no code chrome; the header waits for its
              * answer. */
             if(r->code_custom == NULL &&
@@ -4698,6 +4725,8 @@ leave_block_callback(MD_BLOCKTYPE type, void* detail, void* userdata)
                 else
                     render_code_rule(r, NULL, 0);   /* footer (label-less) */
             }
+            if(done != 3 && !r->code_footer_pending && !r->line_dirty)
+                emit_row_mark(r, "/fence", NULL, 0);
             if(r->code_bubble_active && r->line_dirty)
                 render_newline(r);
             /*
